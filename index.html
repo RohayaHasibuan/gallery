@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>photo gallery</title>
+
+    <!-- magnific-popup css cdn link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+
+<div class="gallery">
+
+    <ul class="controls">
+        <li class="buttons active" data-filter="all">all</li>
+        <li class="buttons" data-filter="selfie">selfie</li>
+        <li class="buttons" data-filter="donut">donut</li>
+        <li class="buttons" data-filter="katsu">katsu</li>
+        <li class="buttons" data-filter="ice-cream">ice cream</li>
+        <li class="buttons" data-filter="random">random</li>
+    </ul>
+
+    <div class="image-container">
+
+        <a href="photos/001.jpg" class="image selfie">
+            <img src="photos/001.jpg" alt="">
+        </a>
+        <a href="photos/002.jpg" class="image selfie">
+            <img src="photos/002.jpg" alt="">
+        </a>
+        <a href="photos/003.jpg" class="image selfie">
+            <img src="photos/003.jpg" alt="">
+        </a>
+
+        <a href="photos/004.jpg" class="image selfie">
+            <img src="photos/004.jpg" alt="">
+        </a>
+        <a href="photos/005.jpg" class="image selfie">
+            <img src="photos/005.jpg" alt="">
+        </a>
+
+        <a href="photos/006.jpg" class="image selfie">
+            <img src="photos/006.jpg" alt="">
+        </a>
+        <a href="photos/007.jpg" class="image selfie">
+            <img src="photos/007.jpg" alt="">
+        </a>
+        <a href="photos/008.jpg" class="image selfie">
+            <img src="photos/008.jpg" alt="">
+        </a>
+        <a href="photos/009.jpg" class="image selfie">
+            <img src="photos/009.jpg" alt="">
+        </a>
+        
+        <a href="photos/donut.jpg" class="image donut">
+            <img src="photos/donut.jpg" alt="">
+        </a>
+        <a href="photos/black donut.jpg" class="image donut">
+            <img src="photos/black donut.jpg" alt="">
+        </a>
+
+        <a href="photos/katsu.jpg" class="image katsu">
+            <img src="photos/katsu.jpg" alt="">
+        </a>
+
+        <a href="photos/mixue.jpg" class="image ice-cream">
+            <img src="photos/mixue.jpg" alt="">
+        </a>
+
+        <a href="photos/kebab.jpg" class="image random">
+            <img src="photos/kebab.jpg" alt="">
+        </a>
+        <a href="photos/aco.jpg" class="image random">
+            <img src="photos/aco.jpg" alt="">
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- jquery cdn link  -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<!-- magnific popup js cdn link  -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+
+<script>
+
+$(document).ready(function(){
+
+    $('.buttons').click(function(){
+
+        $(this).addClass('active').siblings().removeClass('active');
+
+        var filter = $(this).attr('data-filter')
+
+        if(filter == 'all'){
+            $('.image').show(400);
+        }else{
+            $('.image').not('.'+filter).hide(200);
+            $('.image').filter('.'+filter).show(400);
+        }
+
+    });
+
+    $('.gallery').magnificPopup({
+
+        delegate:'a',
+        type:'image',
+        gallery:{
+            enabled:true
+        }
+
+    });
+
+});
+
+</script>
+    
+</body>
+</html>
